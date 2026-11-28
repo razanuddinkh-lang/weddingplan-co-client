@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2, Mail, LockKeyhole, UserRound, Sparkles, Camera, X, Store as StoreIcon } from "lucide-react";
+import { Loader2, Mail, LockKeyhole, UserRound, Sparkles, Camera, X, Store as StoreIcon, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { apiRequest } from "@/lib/api";
@@ -20,6 +20,7 @@ export function AuthForm({ mode }: Props) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<"customer" | "vendor">("customer");
   const [businessName, setBusinessName] = useState("");
   const [profileImage, setProfileImage] = useState<File | null>(null);
@@ -159,7 +160,40 @@ export function AuthForm({ mode }: Props) {
             <label className="grid gap-2 text-xs font-medium text-[#5f5351]">Full name<div className="relative"><UserRound className="absolute left-4 top-3.5 text-[#a18e8c]" size={16} /><Input value={name} onChange={(e) => setName(e.target.value)} className="pl-11" placeholder="Your name" required minLength={2} /></div></label>
           </>}
           <label className="grid gap-2 text-xs font-medium text-[#5f5351]">Email address<div className="relative"><Mail className="absolute left-4 top-3.5 text-[#a18e8c]" size={16} /><Input value={email} onChange={(e) => setEmail(e.target.value)} className="pl-11" type="email" placeholder="you@example.com" required /></div></label>
-          <label className="grid gap-2 text-xs font-medium text-[#5f5351]">Password<div className="relative"><LockKeyhole className="absolute left-4 top-3.5 text-[#a18e8c]" size={16} /><Input value={password} onChange={(e) => setPassword(e.target.value)} className="pl-11" type="password" placeholder={isSignUp ? "At least 8 characters" : "Your password"} minLength={8} required /></div></label>
+          <label className="grid gap-2 text-xs font-medium text-[#5f5351]">
+            Password
+            <div className="relative">
+              <LockKeyhole
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#a18e8c]"
+                size={16}
+                aria-hidden="true"
+              />
+              <Input
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="pl-11 pr-12"
+                type={showPassword ? "text" : "password"}
+                placeholder={isSignUp ? "At least 8 characters" : "Your password"}
+                minLength={8}
+                required
+                autoComplete={isSignUp ? "new-password" : "current-password"}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#a18e8c] transition hover:text-[#74384b] focus:outline-none focus:ring-2 focus:ring-[#965b6b] focus:ring-offset-2"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                title={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <EyeOff size={18} aria-hidden="true" />
+                ) : (
+                  <Eye size={18} aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </label>
           {isSignUp && <fieldset className="grid gap-2"><legend className="text-xs font-medium text-[#5f5351]">I’m joining as a</legend><div className="grid grid-cols-2 gap-3">{(["customer", "vendor"] as const).map((v) => <button type="button" key={v} onClick={() => setRole(v)} className={`rounded-xl border px-4 py-3 text-sm capitalize transition ${role === v ? "border-[#965b6b] bg-[#f6eded] text-[#74384b]" : "border-[#e7ddd7] text-[#766968] hover:bg-[#faf6f3]"}`}>{v}</button>)}</div></fieldset>}
           {isSignUp && role === "vendor" && <label className="grid gap-2 text-xs font-medium text-[#5f5351]">Business name<div className="relative"><StoreIcon className="absolute left-4 top-3.5 text-[#a18e8c]" size={16} /><Input value={businessName} onChange={(e) => setBusinessName(e.target.value)} className="pl-11" placeholder="Your wedding business" required minLength={2} maxLength={120} /></div></label>}
           <Button type="submit" size="lg" disabled={loading} className="mt-2 w-full">{loading ? <Loader2 className="animate-spin" size={17} /> : isSignUp ? "Create account" : "Sign in"}</Button>
