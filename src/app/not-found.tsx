@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <section className="mx-auto grid min-h-[60vh] max-w-3xl place-items-center px-6 text-center"><div><p className="text-xs uppercase tracking-[0.3em] text-[#986b70]">404 · Not found</p><h1 className="font-editorial mt-4 text-5xl">This page wandered off.</h1><p className="mt-4 text-[#776a68]">The page may have moved or the link may be incorrect.</p><Link className="mt-8 inline-block rounded-full bg-[#722f45] px-6 py-3 text-sm text-white" href="/">Return home</Link></div></section>; }

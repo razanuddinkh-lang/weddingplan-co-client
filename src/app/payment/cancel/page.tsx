@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { requireUser } from "@/lib/server-auth";
+export default async function PaymentCancel(){await requireUser(['vendor']);return <section className="mx-auto grid min-h-[55vh] max-w-3xl place-items-center px-6 py-16 text-center"><div><p className="text-[10px] uppercase tracking-[0.3em] text-[#9a6870]">Checkout cancelled</p><h1 className="font-editorial mt-4 text-5xl text-[#3b2b30]">No worries.</h1><p className="mt-4 text-sm leading-7 text-[#827472]">Your plan has not changed. You can return to your subscription page whenever you’re ready.</p><Link href="/dashboard/vendor/subscription" className="mt-7 inline-block rounded-full bg-[#722f45] px-6 py-3 text-sm text-white">Back to subscription</Link></div></section>;}
