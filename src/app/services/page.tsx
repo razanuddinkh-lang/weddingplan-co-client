@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { ServicesExplorer } from "@/components/services-explorer";
+export const metadata: Metadata = { title: "Browse wedding services" };
+export default async function ServicesPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) { const params=await searchParams; return <section className="mx-auto max-w-[1400px] px-6 py-14 md:px-10 md:py-20"><div className="max-w-3xl"><p className="text-[11px] uppercase tracking-[0.3em] text-[#9a6870]">Find your wedding team</p><h1 className="font-editorial mt-4 text-5xl leading-tight text-[#3c2b30] md:text-6xl">The people behind <em>your day.</em></h1><p className="mt-5 max-w-2xl text-sm leading-7 text-[#827472]">Explore wedding professionals by category, location, and price. Save the details that feel right and take the next step when you’re ready.</p></div><div className="mt-10"><ServicesExplorer initialCategory={params.category}/></div></section>; }
