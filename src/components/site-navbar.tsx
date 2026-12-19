@@ -60,7 +60,7 @@ export function SiteNavbar() {
           className="flex items-center gap-2.5"
           aria-label="WedPlan home"
         >
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-[#722f45] text-white">
+          <span className="grid h-13 w-13 place-items-center rounded-full bg-[#722f45] text-white">
             <Heart size={25} fill="currentColor" />
           </span>
 
