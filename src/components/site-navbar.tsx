@@ -13,7 +13,7 @@ export function SiteNavbar() {
   const router = useRouter();
   const pathname = usePathname();
   const user = session?.user as { id: string; name: string; email: string; image?: string | null; role?: string } | undefined;
-  const links = [{ href: "/services", label: "Find vendors" }, { href: "/biodata", label: "Bride & Groom" }, { href: "/#how-it-works", label: "How it works" }, { href: "/#why-wedplan", label: "Why WedPlan" }];
+  const links = [{ href: "/services", label: "opsonor" }, { href: "/services", label: "Find vendors" }, { href: "/biodata", label: "Bride & Groom" }, { href: "/#how-it-works", label: "How it works" }, { href: "/#why-wedplan", label: "Why WedPlan" }];
   async function logout() { await authClient.signOut(); setOpen(false); router.push("/"); router.refresh(); }
   return <header className="sticky top-0 z-50 border-b border-[#eee7e0] bg-[#fbf9f6]/95 backdrop-blur-xl">
     <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 md:px-9">
