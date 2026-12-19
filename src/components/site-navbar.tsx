@@ -78,7 +78,7 @@ export function SiteNavbar() {
             href="https://www.opsonor.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-semibold italic text-[#f97316] transition-colors hover:text-[#ea580c]"
+            className="text-sm font-semibold italic text-[#ea580c] transition-colors hover:text-[#f97316]"
           >
             opsonor
           </Link>
