@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-const MAX_PROFILE_IMAGE_SIZE = 6 * 1024 * 1024;
+const MAX_PROFILE_IMAGE_SIZE = 5 * 1024 * 1024;
 const ACCEPTED_PROFILE_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 type UserProfile = { id: string; name: string; email: string; image?: string | null; role?: string; businessName?: string };
