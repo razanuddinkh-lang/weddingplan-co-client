@@ -45,7 +45,7 @@ export function ProfileForm() {
       return;
     }
     if (nextFile.size > MAX_PROFILE_IMAGE_SIZE) {
-      toast.error("Profile images must be 6 MB or smaller.");
+      toast.error("Profile images must be 3 MB or smaller.");
       return;
     }
     setFile(nextFile);
